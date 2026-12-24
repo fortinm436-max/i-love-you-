@@ -1,0 +1,308 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #10040d;
+  color: white;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  overflow: hidden;
+  background: radial-gradient(circle, #60152e, #160610 80%);
+}
+
+.page.active {
+  display: flex;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+h1 {
+  color: #ffdf9b;
+  text-shadow: 0 0 20px #ffbd55;
+  font-size: clamp(35px, 7vw, 65px);
+  margin: 20px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+button {
+  padding: 15px 35px;
+  margin: 15px;
+  border: 1px solid #ffe2a2;
+  border-radius: 40px;
+  background: linear-gradient(45deg, #b51e45, #e5a63d);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #e6a53d66;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px gold;
+}
+
+/* PAGE 1 - CHRISTMAS TREE */
+
+.tree {
+  position: relative;
+  width: 220px;
+  height: 320px;
+  margin: 15px;
+  filter: drop-shadow(0 0 25px #e7a83266);
+  animation: treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+  to {
+    filter: drop-shadow(0 0 45px gold);
+  }
+}
+
+.star {
+  font-size: 55px;
+  position: absolute;
+  top: -12px;
+  left: 82px;
+  z-index: 5;
+  animation: starGlow 1.5s infinite alternate;
+}
+
+@keyframes starGlow {
+  to {
+    transform: scale(1.2);
+    text-shadow: 0 0 25px gold;
+  }
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #08743c;
+  filter: drop-shadow(0 8px 4px #001c10);
+}
+
+.layer.one {
+  top: 35px;
+  border-left-width: 65px;
+  border-right-width: 65px;
+  border-bottom-width: 100px;
+}
+
+.layer.two {
+  top: 90px;
+  border-left-width: 90px;
+  border-right-width: 90px;
+  border-bottom-width: 120px;
+}
+
+.layer.three {
+  top: 155px;
+  border-left-width: 110px;
+  border-right-width: 110px;
+  border-bottom-width: 130px;
+}
+
+.trunk {
+  position: absolute;
+  width: 45px;
+  height: 55px;
+  background: #80411d;
+  bottom: 0;
+  left: 88px;
+}
+
+.ornament {
+  position: absolute;
+  font-size: 23px;
+  z-index: 4;
+}
+
+.o1 { top: 75px; left: 90px; }
+.o2 { top: 140px; left: 45px; }
+.o3 { top: 150px; right: 40px; }
+.o4 { top: 205px; left: 75px; }
+.o5 { top: 230px; right: 45px; }
+.o6 { top: 195px; left: 145px; }
+
+.gift {
+  position: absolute;
+  bottom: -5px;
+  font-size: 45px;
+}
+
+.gift.left { left: 0; }
+.gift.right { right: 0; }
+
+/* PAGE 2 - LOVE */
+
+.question {
+  font-size: clamp(32px, 7vw, 55px);
+  color: #ffb6d3;
+  text-shadow: 0 0 20px #ff3987;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.answer {
+  background: linear-gradient(45deg, #ff347a, #a60046);
+}
+
+/* PAGE 3 - CHRISTMAS */
+
+.christmas-icon {
+  font-size: 90px;
+}
+
+.christmas-title {
+  font-size: clamp(45px, 10vw, 85px);
+  color: #ffe2a2;
+  animation: shine 2s infinite alternate;
+}
+
+@keyframes shine {
+  to {
+    text-shadow: 0 0 35px #ffdc73,
+                 0 0 60px #ffb347;
+  }
+}
+
+/* PAGE 4 - LOVE LETTER */
+
+.letter {
+  background: linear-gradient(145deg, #fff4e2, #f8d9ce);
+  color: #701b36;
+  max-width: 620px;
+  width: 100%;
+  max-height: 72vh;
+  overflow-y: auto;
+  padding: 35px 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 50px #ff8bba77;
+  position: relative;
+  z-index: 2;
+  animation: letterOpen 1.5s ease;
+}
+
+@keyframes letterOpen {
+  from {
+    transform: translateY(50px) scale(.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.letter h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #a51c4b;
+}
+
+.letter p {
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.signature {
+  margin-top: 25px;
+  font-size: 24px;
+  font-style: italic;
+  color: #bd2456;
+}
+
+.letter-hearts {
+  font-size: 35px;
+  margin-top: 15px;
+}
+
+.final-name {
+  font-size: clamp(25px, 6vw, 45px);
+  color: #ffb6d3;
+  text-shadow: 0 0 20px #ff3987;
+}
+
+/* FLOATING HEARTS AND SNOW */
+
+.particle {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .letter {
+    padding: 25px 18px;
+  }
+
+  .letter h2 {
+    font-size: 25px;
+  }
+
+  .letter p {
+    font-size: 15px;
+  }
+
+  .signature {
+    font-size: 20px;
+  }
+
+  .tree {
+    transform: scale(.85);
+    margin: -5px;
+  }
+}
